@@ -1,0 +1,21 @@
+﻿using System;
+using System.ComponentModel;
+using System.Reflection;
+namespace Etsasy.EnumExtensions
+{
+
+    public static class EnumExtensions
+    {
+        public static string GetDescription(this Enum value)
+        {
+            FieldInfo? field = value.GetType().GetField(value.ToString());
+            if (field is not null)
+            {
+                DescriptionAttribute? attr = Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute)) as DescriptionAttribute;
+                return attr != null ? attr.Description : value.ToString();
+            }
+            else
+                return "";
+        }
+    }
+}
